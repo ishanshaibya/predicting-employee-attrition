@@ -1,0 +1,13 @@
+# Data from Kaggle: too large for GitHub, and not ours to republish
+data/
+
+# Generated prediction files (re-create by running the code)
+submissions/
+
+# Secrets: never commit these
+kaggle.json
+.env
+
+# Files created automatically by Jupyter and Python
+.ipynb_checkpoints?
+__pycache__/
