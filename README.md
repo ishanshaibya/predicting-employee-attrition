@@ -18,10 +18,13 @@ Full analysis: [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb)
 
 ![Share of employees who left, for 8 more features](images/more_features.png)
 
+![Correlation between number features and leaving](images/correlation_heatmap.png)
+
 - **Workload and wellbeing matter most.** Leaving rises sharply with burnout (1.7% → 51.8%) and overtime (6.8% → 38.2%), and falls sharply with engagement (52.2% → 1.6%), manager support, work-life balance and performance rating.
 - **The size of a pay rise matters more than pay itself.** 32.8% of employees with the smallest raises left, against 9.6% with the largest; income alone has a weaker effect (21.1% → 14.2%).
 - **Remote workers leave least** (11.3%, against 23.8% onsite). Among people who do commute, longer commutes still go with more leaving.
 - **Some features barely matter on their own:** department, marital status, education and use of AI tools all stay within 1.5 points of the overall rate.
+- **Some features overlap.** Age, job level, income and years of experience move together (correlations 0.56–0.82), and so do the wellbeing measures (burnout, overtime, work-life balance, engagement).
 - These are associations, not causes.
 
 ## Plan
