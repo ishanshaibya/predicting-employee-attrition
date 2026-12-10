@@ -35,7 +35,14 @@ Full analysis: [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb)
 
 ## Results
 
-Added as experiments are completed.
+| Model | CV ROC-AUC | Public LB |
+|---|---|---|
+| Dummy (same prediction for everyone) | 0.5000 | — |
+| Burnout score alone (no model) | 0.7784 | — |
+| Logistic regression, number columns | 0.8293 ± 0.0017 | — |
+| Logistic regression, all columns | 0.8310 ± 0.0017 | 0.83267 |
+
+Full log: [experiments.md](experiments.md)
 
 ## How to run
 
