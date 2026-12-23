@@ -3,11 +3,13 @@ data/
 
 # Generated prediction files (re-create by running the code)
 submissions/
+preds/
 
 # Secrets: never commit these
 kaggle.json
 .env
 
 # Files created automatically by Jupyter and Python
-.ipynb_checkpoints?
+.ipynb_checkpoints/
 __pycache__/
+catboost_info/
