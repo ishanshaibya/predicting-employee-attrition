@@ -41,6 +41,12 @@ Full analysis: [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb)
 | Burnout score alone (no model) | 0.7784 | — |
 | Logistic regression, number columns | 0.8293 ± 0.0017 | — |
 | Logistic regression, all columns | 0.8310 ± 0.0017 | 0.83267 |
+| Decision tree (depth 8) | 0.8211 ± 0.0015 | — |
+| Random forest (at least 50 employees per leaf) | 0.8310 ± 0.0016 | — |
+| Gradient boosting (HistGradientBoosting, defaults) | 0.8346 ± 0.0016 | 0.83597 |
+| Gradient boosting, tuned | 0.8352 | 0.83648 |
+| Gradient boosting, tuned, early stopping off (2000 trees) | 0.8357 ± 0.0017 | 0.83709 |
+| Blend: 0.7 × gradient boosting + 0.3 × CatBoost | 0.8359 ± 0.0017 | 0.83735 |
 
 Full log: [experiments.md](experiments.md)
 
