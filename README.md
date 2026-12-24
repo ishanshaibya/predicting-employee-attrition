@@ -53,11 +53,11 @@ Full analysis: [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb)
 | CatBoost + per-value leave-rate and count features | 0.8362 ± 0.0017 | — |
 | Blend, adding per-value XGBoost | 0.8365 ± 0.0017 | 0.83803 |
 | Blend, adding per-value CatBoost and LightGBM | 0.8366 ± 0.0017 | 0.83805 |
-| Blend of 11 models, adding a LightGBM with pair features | 0.8366 ± 0.0017 | — |
+| Blend of 11 models, adding a LightGBM with pair features | 0.8366 ± 0.0017 | 0.83810 |
 
 Full log: [experiments.md](experiments.md)
 
-**What moved the score:** gradient boosting over simpler models, small trees with more of them, giving each exact value of a column its own leave rate (per-value features), and blending models that are built differently (XGBoost, CatBoost, LightGBM). **What did not:** deep trees, the original 5,000-row dataset (as extra rows or as features), logistic regression in the blends, and pairs of columns as features. By the end, each new boosting model added only about 0.0001.
+**What moved the score:** gradient boosting over simpler models, small trees with more of them, giving each exact value of a column its own leave rate (per-value features), and blending models that are built differently (XGBoost, CatBoost, LightGBM). **What did not:** deep trees, the original 5,000-row dataset (as extra rows or as features), logistic regression in the blends, and pairs of columns as features (worse on their own; they only help a little inside the blend). By the end, each new boosting model added only about 0.0001.
 
 ## How to run
 

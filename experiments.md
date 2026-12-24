@@ -35,5 +35,5 @@ All CV scores: 5-fold StratifiedKFold (shuffle, random_state=50), ROC-AUC, mean 
 | 29 | Hill-climbing blend of ten members (#25's eight + #27 + #28) | all | 0.8366 ± 0.0017 | 0.83805 | weights 1/3 each for #27, #23, #21; others 0; +0.0001 on 2 folds, 0 on 3 vs #25 (near tie) |
 | 30 | Logistic regression stack of the same ten members (C=1) | all | 0.8366 ± 0.0017 | — | tie with #29; not submitted |
 | 31 | LightGBM per-value (#28) + 45 pair-rate columns (pairs of the 10 strongest columns) | 27 raw + 72 rate + 20 count | 0.8356 ± 0.0018 | — | −0.0004 to −0.0008 on every fold vs #28; rare combinations give noisy rates; not submitted |
-| 32 | Hill-climbing blend of eleven members (#29's ten + #31) | all | 0.8366 ± 0.0017 | | weights 1/4 #23, 1/4 #27, 1/8 each #19, #21, #28, #31; 0 to +0.0002 per fold vs #29 (0.83664 vs 0.83659) |
+| 32 | Hill-climbing blend of eleven members (#29's ten + #31) | all | 0.8366 ± 0.0017 | 0.83810 | weights 1/4 #23, 1/4 #27, 1/8 each #19, #21, #28, #31; 0 to +0.0002 per fold vs #29 (0.83664 vs 0.83659); best public LB, +0.00005 vs #29 |
 | 33 | Logistic regression stack of the same eleven members (C=1) | all | 0.8366 ± 0.0017 | — | tie with #32; not submitted |
