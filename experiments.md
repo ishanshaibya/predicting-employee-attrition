@@ -21,3 +21,19 @@ All CV scores: 5-fold StratifiedKFold (shuffle, random_state=50), ROC-AUC, mean 
 | 15 | #13 + 27 smoothed leave-rate columns from the original data (m=10) | 27 + 27 rate columns | 0.8356 ± 0.0017 | — | tie with #13 (0 on 4 folds, −0.0002 on 1); not submitted; original data adds nothing as rows or rates |
 | 16 | CatBoost (defaults: 1000 trees, depth 6), native text columns | all 27 columns | 0.8347 ± 0.0017 | — | −0.0008 to −0.0012 on every fold vs #13; level with default HGB #9; not submitted; candidate ensemble member |
 | 17 | Blend: 0.7 × #13 + 0.3 × CatBoost #16 (weight chosen on out-of-fold predictions) | all 27 columns | 0.8359 ± 0.0017 | 0.83735 | +0.0002–0.0003 on every fold vs #13; best weight range 0.6–0.8 is flat |
+| 18 | Hill-climbing blend of #13, CatBoost #16 and logistic regression #5 | all 27 columns | 0.8359 ± 0.0017 | — | weights 2/3 HGB, 1/3 CatBoost, 0 logistic regression; same as #17; not submitted |
+| 19 | CatBoost strong (3000 trees, lr 0.03), native text columns | all 27 columns | 0.8358 ± 0.0017 | — | +0.0011 vs CatBoost defaults #16; +0.0001 vs #13; not submitted; blend member |
+| 20 | LightGBM (2000 trees, lr 0.03, 15 leaves, min child 100, row/column subsampling) | all 27 columns | 0.8358 ± 0.0017 | — | tie with #19; not submitted; weight 0 in blend #22 |
+| 21 | XGBoost (2000 trees, lr 0.03, depth 4, min child weight 10, row/column subsampling) | all 27 columns | 0.8360 ± 0.0017 | — | new best single model, +0.0003 vs #13; not submitted; blend member |
+| 22 | Hill-climbing blend of all six members (#5, #13, #16, #19, #20, #21) | all 27 columns | 0.8362 ± 0.0017 | 0.83757 | weights 1/3 each for #13, #19, #21; others 0; +0.0004–0.0005 on every fold vs #13, +0.0003 vs #17 |
+| 23 | XGBoost (settings of #21) + per-value rate columns (TargetEncoder, m=20, inner 5 folds) + count columns | 27 raw + 27 rate + 20 count | 0.8362 ± 0.0017 | — | new best single model; +0.0001 to +0.0004 on every fold vs #21; not submitted |
+| 24 | Logistic regression on per-value rate columns (log-odds) + log counts | 27 rate + 20 count | 0.8338 ± 0.0016 | — | +0.0028 vs logistic regression #5; below the trees; blend member candidate |
+| 25 | Hill-climbing blend of eight members (#22's six + #23 + #24) | all | 0.8365 ± 0.0017 | 0.83803 | weights 1/2 #23, 1/4 #19, 1/4 #21; others 0; +0.0003 vs #22, +0.0007 to +0.0009 on every fold vs #13 |
+| 26 | Logistic regression stack of the same eight members (log-odds, C=1) | all | 0.8365 ± 0.0017 | — | tie with #25 (0.0000 to +0.0001 per fold); not submitted; #24 gets weight 0.19 here |
+| 27 | CatBoost strong (settings of #19) + per-value rate columns + count columns | 27 raw + 27 rate + 20 count | 0.8362 ± 0.0017 | — | +0.0003 to +0.0005 on every fold vs #19; not submitted; blend member |
+| 28 | LightGBM (settings of #20) + per-value rate columns + count columns | 27 raw + 27 rate + 20 count | 0.8361 ± 0.0017 | — | +0.0001 to +0.0005 on every fold vs #20; not submitted |
+| 29 | Hill-climbing blend of ten members (#25's eight + #27 + #28) | all | 0.8366 ± 0.0017 | 0.83805 | weights 1/3 each for #27, #23, #21; others 0; +0.0001 on 2 folds, 0 on 3 vs #25 (near tie) |
+| 30 | Logistic regression stack of the same ten members (C=1) | all | 0.8366 ± 0.0017 | — | tie with #29; not submitted |
+| 31 | LightGBM per-value (#28) + 45 pair-rate columns (pairs of the 10 strongest columns) | 27 raw + 72 rate + 20 count | 0.8356 ± 0.0018 | — | −0.0004 to −0.0008 on every fold vs #28; rare combinations give noisy rates; not submitted |
+| 32 | Hill-climbing blend of eleven members (#29's ten + #31) | all | 0.8366 ± 0.0017 | | weights 1/4 #23, 1/4 #27, 1/8 each #19, #21, #28, #31; 0 to +0.0002 per fold vs #29 (0.83664 vs 0.83659) |
+| 33 | Logistic regression stack of the same eleven members (C=1) | all | 0.8366 ± 0.0017 | — | tie with #32; not submitted |
