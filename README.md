@@ -47,8 +47,17 @@ Full analysis: [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb)
 | Gradient boosting, tuned | 0.8352 | 0.83648 |
 | Gradient boosting, tuned, early stopping off (2000 trees) | 0.8357 ± 0.0017 | 0.83709 |
 | Blend: 0.7 × gradient boosting + 0.3 × CatBoost | 0.8359 ± 0.0017 | 0.83735 |
+| XGBoost (2000 trees) | 0.8360 ± 0.0017 | — |
+| Blend: gradient boosting + CatBoost + XGBoost (hill climbing) | 0.8362 ± 0.0017 | 0.83757 |
+| XGBoost + per-value leave-rate and count features | 0.8362 ± 0.0017 | — |
+| CatBoost + per-value leave-rate and count features | 0.8362 ± 0.0017 | — |
+| Blend, adding per-value XGBoost | 0.8365 ± 0.0017 | 0.83803 |
+| Blend, adding per-value CatBoost and LightGBM | 0.8366 ± 0.0017 | 0.83805 |
+| Blend of 11 models, adding a LightGBM with pair features | 0.8366 ± 0.0017 | — |
 
 Full log: [experiments.md](experiments.md)
+
+**What moved the score:** gradient boosting over simpler models, small trees with more of them, giving each exact value of a column its own leave rate (per-value features), and blending models that are built differently (XGBoost, CatBoost, LightGBM). **What did not:** deep trees, the original 5,000-row dataset (as extra rows or as features), logistic regression in the blends, and pairs of columns as features. By the end, each new boosting model added only about 0.0001.
 
 ## How to run
 
@@ -59,3 +68,5 @@ Full log: [experiments.md](experiments.md)
    pip install -r requirements.txt
    ```
 2. Download the competition data from Kaggle and place `train.csv`, `test.csv` and `sample_submission.csv` in a `data/` folder.
+3. For notebook 03 only (experiments #14–15), download the original "Employee Attrition & HR Analytics 2026" dataset and save it as `data/original/employee_attrition_hr_2026.csv`.
+4. Run the notebooks in order, from the `notebooks/` folder: `01_eda` → `02_baselines` → `03_trees` → `04_ensemble`. Notebook 04 reads the predictions that 03 saves in `preds/`; submission files are written to `submissions/`. On a 16-thread laptop CPU, 01 and 02 take minutes, 03 about 2 hours and 04 about 5 hours (mostly CatBoost).
