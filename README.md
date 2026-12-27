@@ -54,10 +54,14 @@ Full analysis: [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb)
 | Blend, adding per-value XGBoost | 0.8365 ± 0.0017 | 0.83803 |
 | Blend, adding per-value CatBoost and LightGBM | 0.8366 ± 0.0017 | 0.83805 |
 | Blend of 11 models, adding a LightGBM with pair features | 0.8366 ± 0.0017 | 0.83810 |
+| Neural network (MLP) on the raw columns | 0.8315 ± 0.0017 | — |
+| Neural network with per-value embeddings, average of 5 seeds | 0.8342 ± 0.0017 | — |
+| Neural network, adding per-value leave-rate and count features | 0.8349 ± 0.0017 | — |
+| Blend of 12 models, adding the neural network | 0.8367 ± 0.0017 | 0.83812 |
 
 Full log: [experiments.md](experiments.md)
 
-**What moved the score:** gradient boosting over simpler models, small trees with more of them, giving each exact value of a column its own leave rate (per-value features), and blending models that are built differently (XGBoost, CatBoost, LightGBM). **What did not:** deep trees, the original 5,000-row dataset (as extra rows or as features), logistic regression in the blends, and pairs of columns as features (worse on their own; they only help a little inside the blend). By the end, each new boosting model added only about 0.0001.
+**What moved the score:** gradient boosting over simpler models, small trees with more of them, giving each exact value of a column its own leave rate (per-value features), and blending models that are built differently (XGBoost, CatBoost, LightGBM). **What did not:** deep trees, the original 5,000-row dataset (as extra rows or as features), logistic regression in the blends, and pairs of columns as features (worse on their own; they only help a little inside the blend). By the end, each new boosting model added only about 0.0001. A neural network (PyTorch) with per-value embeddings, averaged over 5 seeds, reached 0.8349 and earns a share of the final blend, but adds only about 0.00003.
 
 ## How to run
 
@@ -67,6 +71,10 @@ Full log: [experiments.md](experiments.md)
    conda activate attrition
    pip install -r requirements.txt
    ```
+   For notebook 05 on an NVIDIA GPU, install the GPU build of PyTorch instead of the default one:
+   ```
+   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+   ```
 2. Download the competition data from Kaggle and place `train.csv`, `test.csv` and `sample_submission.csv` in a `data/` folder.
 3. For notebook 03 only (experiments #14–15), download the original "Employee Attrition & HR Analytics 2026" dataset and save it as `data/original/employee_attrition_hr_2026.csv`.
-4. Run the notebooks in order, from the `notebooks/` folder: `01_eda` → `02_baselines` → `03_trees` → `04_ensemble`. Notebook 04 reads the predictions that 03 saves in `preds/`; submission files are written to `submissions/`. On a 16-thread laptop CPU, 01 and 02 take minutes, 03 about 2 hours and 04 about 5 hours (mostly CatBoost).
+4. Run the notebooks in order, from the `notebooks/` folder: `01_eda` → `02_baselines` → `03_trees` → `04_ensemble` → `05_neural_net`. Notebooks 04 and 05 read the predictions saved in `preds/` by the notebooks before them; submission files are written to `submissions/`. On a 16-thread laptop CPU, 01 and 02 take minutes, 03 about 2 hours and 04 about 5 hours (mostly CatBoost); 05 takes about 20 minutes on a laptop GPU (RTX 3050).
